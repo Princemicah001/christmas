@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#fffefa" />
+  <meta name="description" content="A warm Christmas welcome, wrapped in a serene, interactive greeting. Open your card, enjoy Joy to the World, and pass the joy along." />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta name="color-scheme" content="light" />
+  <title>Wishing You a Merry Christmas</title>
+
+  <!-- Social previews: these static tags are visible to WhatsApp, Facebook, X, Telegram and other crawlers. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="A Christmas Welcome, Wrapped with Love" />
+  <meta property="og:site_name" content="Merry Christmas" />
+  <meta property="og:description" content="You are warmly welcome to a little Christmas moment. Open your card, enjoy a heartfelt message and a familiar Christmas melody, then pass the joy along." />
+  <meta property="og:image" content="https://merry-christmas-greeting-eight.vercel.app/preview.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Elegant ivory Christmas greeting with green calligraphy, evergreen branches and festive ornaments" />
+  <meta name="twitter:image:alt" content="Elegant ivory Christmas greeting with green calligraphy, evergreen branches and festive ornaments" />
+  <meta property="og:image:secure_url" content="https://merry-christmas-greeting-eight.vercel.app/preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="A Christmas Welcome, Wrapped with Love" />
+  <meta name="twitter:description" content="You are warmly welcome to a little Christmas moment. Open your card, enjoy a heartfelt message and a familiar Christmas melody, then pass the joy along." />
+  <meta name="twitter:image" content="https://merry-christmas-greeting-eight.vercel.app/preview.png" />
+
+  <!-- The artwork and interactions are self-contained. Google Fonts provide the two typefaces. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fffefa;
+      --ink: #26351f;
+      --muted-ink: #59614e;
+      --red: #b83c43;
+      --evergreen: #315d3b;
+      --gold: #c5a66e;
+      --gold-light: #f5e7c3;
+      --forest: #162d20;
+      --forest-deep: #0d2017;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --script: "Great Vibes", "Brush Script MT", cursive;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-top: env(safe-area-inset-top, 0px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      min-width: 280px;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    body {
+      position: relative;
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse at 50% 48%, #ffffff 0%, #fffefa 52%, #f2f0e9 100%);
+      color: var(--ink);
+      font-family: var(--serif);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overscroll-behavior: none;
+    }
+
+    button, input { font: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, input:focus-visible, [tabindex]:focus-visible {
+      outline: 2px solid #9b7a42;
+      outline-offset: 4px;
+    }
+
+    .scene {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      min-height: 420px;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .paper-grain {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: .17;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E");
+      mix-blend-mode: multiply;
+    }
+
+    /* Edge-to-edge botanical artwork, intentionally kept clear of the greeting. */
+    .artwork {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .ornament-sway {
+      transform-box: fill-box;
+      transform-origin: 50% 8%;
+      animation: sway 24s ease-in-out infinite;
+    }
+    .ornament-sway.reverse { animation-name: sway-reverse; animation-duration: 28s; }
+    .twinkle { transform-box: fill-box; transform-origin: center; animation: twinkle 12s ease-in-out infinite; }
+    .twinkle.delay { animation-delay: -6s; }
+
+    /* Individual transform properties preserve the SVG translate/scale attributes. */
+    @keyframes sway {
+      0%, 100% { rotate: -.7deg; }
+      50% { rotate: .7deg; }
+    }
+    @keyframes sway-reverse {
+      0%, 100% { rotate: .65deg; }
+      50% { rotate: -.65deg; }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: .82; scale: .98; rotate: -1deg; }
+      50% { opacity: .96; scale: 1.025; rotate: 1deg; }
+    }
+
+    .snow-canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .sound-toggle {
+      position: absolute;
+      z-index: 8;
+      top: calc(14px + var(--safe-top));
+      right: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 36px;
+      padding: 6px 11px;
+      border: 1px solid rgba(160, 137, 91, .35);
+      border-radius: 999px;
+      color: #59614e;
+      background: rgba(255, 254, 250, .72);
+      box-shadow: 0 3px 14px rgba(48, 48, 32, .055);
+      font: 500 11px/1 var(--serif);
+      letter-spacing: .08em;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .sound-toggle .sound-icon { color: #9b7a42; font-size: 15px; }
+
+    .hero {
+      position: absolute;
+      z-index: 5;
+      top: 50%;
+      left: 50%;
+      display: flex;
+      width: min(92vw, 690px);
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transform: translate(-50%, -53%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 31px;
+      padding: 3px 17px 5px;
+      border: 1px solid rgba(77, 83, 64, .62);
+      border-radius: 999px;
+      color: #434b3c;
+      background: rgba(255, 254, 250, .68);
+      box-shadow: 0 2px 9px rgba(47, 51, 38, .035);
+      font-size: clamp(14px, 3.9vw, 18px);
+      font-weight: 500;
+      letter-spacing: .025em;
+      max-width: 92vw;
+      white-space: normal;
+      text-wrap: balance;
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+    }
+
+    .headline {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 17px 0 0;
+      color: var(--ink);
+      font-family: var(--script);
+      font-size: clamp(76px, 19.5vw, 145px);
+      font-weight: 400;
+      line-height: .78;
+      letter-spacing: -.025em;
+      text-shadow: 0 2px 1px rgba(48, 58, 35, .035);
+    }
+    .headline span:first-child { margin-left: -2%; }
+    .headline span:last-child {
+      margin-top: 10px;
+      font-size: .91em;
+      white-space: nowrap;
+    }
+
+    .hero-note {
+      margin: 23px 0 0;
+      color: #737765;
+      font-size: clamp(12px, 3.2vw, 16px);
+      font-style: italic;
+      letter-spacing: .055em;
+      opacity: .9;
+    }
+
+    .recipient-tag {
+      min-height: 1em;
+      margin-top: 8px;
+      color: #8a7651;
+      font-size: 12px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    /* Accessible slide-to-open control. The separate tap control is a simple fallback. */
+    .open-control {
+      position: absolute;
+      z-index: 9;
+      bottom: calc(28px + var(--safe-bottom));
+      left: 50%;
+      width: min(88vw, 354px);
+      transform: translateX(-50%);
+      transition: opacity .28s ease, transform .28s ease;
+    }
+    .open-control.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 16px);
+    }
+
+    .slider-track {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      height: 60px;
+      padding: 5px;
+      overflow: hidden;
+      border: 1px solid rgba(179, 145, 81, .78);
+      border-radius: 999px;
+      background: linear-gradient(110deg, rgba(28, 53, 35, .96), rgba(17, 39, 25, .98));
+      box-shadow: 0 9px 26px rgba(27, 43, 27, .19), 0 0 0 4px rgba(255, 255, 255, .43);
+      touch-action: pan-y;
+      user-select: none;
+    }
+    .slider-track::after {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -42%;
+      width: 38%;
+      content: "";
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(255, 245, 214, .13), transparent);
+      transform: skewX(-18deg);
+      animation: track-shimmer 15s ease-in-out infinite;
+    }
+    @keyframes track-shimmer {
+      0%, 62% { left: -42%; }
+      90%, 100% { left: 115%; }
+    }
+
+    .slider-fill {
+      position: absolute;
+      top: 5px;
+      bottom: 5px;
+      left: 5px;
+      width: 52px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(230, 202, 145, .27), rgba(225, 193, 128, .5));
+      pointer-events: none;
+    }
+    .slider-label {
+      position: absolute;
+      inset: 0 8px 0 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff3d2;
+      font: 500 11px/1 var(--serif);
+      letter-spacing: .17em;
+      text-align: center;
+      text-transform: uppercase;
+      pointer-events: none;
+      transition: opacity .2s ease;
+    }
+    .slider-thumb {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      place-items: center;
+      border: 1px solid rgba(255, 250, 230, .82);
+      border-radius: 50%;
+      color: #26351f;
+      background: radial-gradient(circle at 32% 25%, #fff9e8 0, #f0dcae 46%, #ba965a 100%);
+      box-shadow: 0 3px 9px rgba(0, 0, 0, .2), inset 0 1px 2px rgba(255, 255, 255, .9);
+      font-size: 19px;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .slider-thumb:active { cursor: grabbing; }
+    .slider-thumb:focus-visible { outline-color: #8c6a32; outline-offset: 3px; }
+    .slider-thumb span { display: block; animation: arrow-nudge 3.8s ease-in-out infinite; }
+    @keyframes arrow-nudge { 0%, 100% { transform: translateX(-1px); opacity: .7; } 50% { transform: translateX(3px); opacity: 1; } }
+
+    .tap-fallback {
+      display: block;
+      margin: 11px auto 0;
+      padding: 5px 10px;
+      border: 0;
+      color: #66705a;
+      background: transparent;
+      font: italic 14px var(--serif);
+      text-decoration: underline;
+      text-decoration-color: rgba(102, 112, 90, .4);
+      text-underline-offset: 3px;
+      cursor: pointer;
+      pointer-events: auto;
+    }
+
+    /* Reveal: a calm forest-green letter, with its own contained scroll area on short screens. */
+    .reveal {
+      position: fixed;
+      z-index: 30;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: max(20px, var(--safe-top)) 18px calc(92px + var(--safe-bottom));
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      scroll-behavior: smooth;
+      scrollbar-gutter: stable;
+      background:
+        radial-gradient(ellipse at 50% 22%, rgba(61, 91, 62, .68), transparent 53%),
+        linear-gradient(145deg, rgba(18, 43, 29, .985), rgba(10, 29, 20, .99));
+      color: #f9f4e8;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity .32s ease, visibility .32s ease;
+      overscroll-behavior-y: contain;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .reveal::before, .reveal::after {
+      position: fixed;
+      width: 280px;
+      height: 280px;
+      border: 1px solid rgba(220, 194, 139, .13);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+    .reveal::before { top: -190px; left: -145px; }
+    .reveal::after { right: -175px; bottom: -205px; width: 360px; height: 360px; }
+
+    .letter {
+      position: relative;
+      width: min(100%, 570px);
+      flex: 0 0 auto;
+      margin: auto;
+      padding: clamp(24px, 5vh, 42px) clamp(20px, 6vw, 48px) 26px;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      text-align: center;
+      isolation: isolate;
+    }
+    .letter::before {
+      position: absolute;
+      z-index: -1;
+      inset: -18px -12px;
+      border: 0;
+      background: radial-gradient(ellipse at center, rgba(255,248,225,.075), transparent 72%);
+      content: "";
+      pointer-events: none;
+    }
+    .letter::after {
+      content: "✦  ❧  🔔  ❧  ✦";
+      display: block;
+      margin: 18px auto 0;
+      color: #e8c77e;
+      font-size: clamp(19px, 5vw, 27px);
+      letter-spacing: .28em;
+      text-shadow: 0 0 12px rgba(255,210,116,.45);
+    }
+    .letter-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 18px;
+      color: #e4c98f;
+      font-size: 19px;
+    }
+    .letter-ornament span:not(.star) { width: 42px; height: 1px; background: rgba(228, 201, 143, .43); }
+    .letter-title {
+      margin: 0 0 5px;
+      color: #fff8e9;
+      font: 400 clamp(54px, 13vw, 78px)/.98 var(--script);
+      text-shadow: 0 2px 15px rgba(235, 211, 159, .16);
+    }
+    .letter-recipient {
+      min-height: 1.2em;
+      margin: 15px 0 12px;
+      color: #e7d5ad;
+      font-size: 16px;
+      font-style: italic;
+      letter-spacing: .045em;
+    }
+    .letter-copy {
+      max-width: 440px;
+      margin: 0 auto;
+      color: rgba(255, 251, 240, .94);
+      font-size: clamp(19px, 4.6vw, 23px);
+      font-style: italic;
+      line-height: 1.55;
+    }
+    .letter-wish {
+      margin: 20px 0 0;
+      color: #e5ca90;
+      font-size: 16px;
+      letter-spacing: .035em;
+      line-height: 1.5;
+    }
+    .letter-signoff {
+      margin: 10px 0 0;
+      color: #fff7e7;
+      font: 400 36px/1.1 var(--script);
+    }
+    .letter-title { letter-spacing: .01em; }
+    .letter-recipient { font: italic 500 clamp(17px, 4.5vw, 21px)/1.3 var(--serif); }
+    .letter-copy { font-family: var(--serif); font-weight: 500; text-wrap: pretty; }
+    .letter-wish { font-family: var(--serif); font-weight: 600; font-variant: small-caps; }
+    .letter-signoff { font-size: clamp(39px, 10vw, 49px); }
+    .letter-ornament { text-shadow: 0 0 12px rgba(255,211,120,.65); }
+    .share-panel { border: 0; border-top: 1px solid rgba(231,208,158,.35); border-radius: 0; background: transparent; box-shadow: none; }
+    .share-heading { font-size: clamp(39px, 10vw, 48px); }
+
+    .share-panel {
+      position: relative;
+      width: min(100%, 390px);
+      margin: 27px auto 0;
+      padding: 17px 17px 12px;
+      border: 1px solid rgba(231, 208, 158, .42);
+      border-radius: 4px;
+      background: rgba(255, 249, 232, .07);
+      text-align: left;
+    }
+    .share-heading {
+      margin: 0 0 5px;
+      color: #fff8e9;
+      font: 400 37px/1.05 var(--script);
+      text-align: center;
+    }
+    .share-label {
+      display: block;
+      margin-bottom: 9px;
+      color: #f3e5c5;
+      font: 500 11px/1.4 var(--serif);
+      letter-spacing: .12em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .share-row { display: flex; gap: 8px; }
+    .share-input {
+      width: 100%;
+      min-width: 0;
+      min-height: 46px;
+      padding: 0 14px;
+      border: 1px solid rgba(229, 204, 151, .8);
+      border-radius: 3px;
+      outline: none;
+      color: #203426;
+      background: #fffaf0;
+      font: 500 16px var(--serif);
+    }
+    .share-input::placeholder { color: #8b8d7d; }
+    .share-button {
+      min-width: 88px;
+      min-height: 46px;
+      padding: 0 16px;
+      border: 1px solid #f0dba9;
+      border-radius: 3px;
+      color: #1c3022;
+      background: linear-gradient(135deg, #fff2ce, #d7b36e);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .13);
+      font: 600 15px var(--serif);
+      cursor: pointer;
+      transition: transform .18s ease, filter .18s ease;
+    }
+    .share-button:hover { filter: brightness(1.05); }
+    .share-button:active { transform: scale(.97); }
+    .share-feedback {
+      min-height: 1.3em;
+      margin: 9px 0 0;
+      color: #f3e5c5;
+      font-size: 13px;
+      line-height: 1.35;
+      text-align: center;
+    }
+    .share-options[hidden] { display: none !important; }
+    .share-options {
+      margin-top: 14px;
+      padding-top: 13px;
+      border-top: 1px solid rgba(231, 208, 158, .2);
+      animation: options-in .28s ease both;
+    }
+    @keyframes options-in {
+      from { opacity: 0; transform: translateY(7px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .share-options-title {
+      margin: 0 0 10px;
+      color: #e8d8b5;
+      font-size: 14px;
+      text-align: center;
+    }
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .social-button {
+      display: inline-flex;
+      min-height: 40px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 7px 9px;
+      border: 1px solid rgba(231, 208, 158, .22);
+      border-radius: 3px;
+      color: #fff9ed;
+      background: rgba(255, 255, 255, .075);
+      font: 500 13px var(--serif);
+      cursor: pointer;
+      transition: background .18s ease, transform .18s ease, border-color .18s ease;
+    }
+    .social-button span { min-width: 15px; color: #ecd39e; font-size: 16px; font-weight: 700; }
+    .social-button:hover { background: rgba(255, 255, 255, .14); border-color: rgba(231, 208, 158, .5); }
+    .social-button:active { transform: scale(.97); }
+    .copy-link-button {
+      display: block;
+      width: 100%;
+      min-height: 39px;
+      margin-top: 8px;
+      border: 1px solid rgba(231, 208, 158, .45);
+      border-radius: 3px;
+      color: #f6e8c7;
+      background: transparent;
+      font: 500 13px var(--serif);
+      cursor: pointer;
+    }
+    .share-hint {
+      margin: 8px 2px 0;
+      color: rgba(245, 229, 195, .67);
+      font-size: 11px;
+      line-height: 1.35;
+      text-align: center;
+    }
+    .return-button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 40px;
+      margin-top: 18px;
+      padding: 0 19px;
+      border: 1px solid rgba(231, 208, 158, .38);
+      border-radius: 999px;
+      color: rgba(245, 229, 195, .88);
+      background: transparent;
+      font: 500 11px var(--serif);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .2s ease, border-color .2s ease;
+    }
+    .return-button:hover { border-color: rgba(231, 208, 158, .7); background: rgba(231, 208, 158, .08); }
+
+    .sparkle {
+      position: fixed;
+      z-index: 60;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      pointer-events: none;
+      background: var(--sparkle-color, #e6c98d);
+      box-shadow: 0 0 11px currentColor;
+      animation: sparkle-burst 1450ms cubic-bezier(.15, .7, .25, 1) forwards;
+    }
+    @keyframes sparkle-burst {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(.2); }
+      12% { opacity: 1; }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.05); }
+    }
+
+
+    /* A calm, separate sharing surface: never lengthens the Christmas letter. */
+    .share-fab {
+      position: fixed;
+      z-index: 42;
+      right: max(18px, env(safe-area-inset-right, 0px));
+      bottom: max(18px, env(safe-area-inset-bottom, 0px));
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 50px;
+      padding: 0 18px 0 15px;
+      border: 1px solid rgba(242, 220, 172, .78);
+      border-radius: 999px;
+      color: #203827;
+      background: linear-gradient(135deg, #fff5d9, #e6c98d);
+      box-shadow: 0 9px 28px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.85);
+      font: 600 15px var(--serif);
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .share-fab:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,0,0,.28); }
+    .share-fab:active { transform: scale(.97); }
+    .share-fab svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .share-modal[hidden] { display: none !important; }
+    .share-modal {
+      position: fixed;
+      z-index: 58;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: max(18px, var(--safe-top)) 16px max(18px, var(--safe-bottom));
+      overflow-y: auto;
+      background: rgba(4, 16, 10, .66);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      opacity: 0;
+      transition: opacity .22s ease;
+    }
+    .share-modal.is-visible { opacity: 1; }
+    .share-dialog {
+      position: relative;
+      width: min(100%, 430px);
+      max-height: 100%;
+      overflow-y: auto;
+      padding: 29px 22px 22px;
+      border: 1px solid rgba(231, 208, 158, .48);
+      border-radius: 22px;
+      color: #fff8e9;
+      background: radial-gradient(ellipse at 50% 0%, rgba(91, 124, 82, .35), transparent 58%), linear-gradient(150deg, #1b3928, #0d2117);
+      box-shadow: 0 22px 70px rgba(0,0,0,.4);
+      transform: translateY(10px) scale(.985);
+      transition: transform .22s ease;
+    }
+    .share-modal.is-visible .share-dialog { transform: translateY(0) scale(1); }
+    .share-close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border: 1px solid rgba(231,208,158,.3);
+      border-radius: 50%;
+      color: #f6e8c7;
+      background: rgba(255,255,255,.07);
+      font: 300 24px/1 system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .share-dialog-kicker { margin: 0 24px 4px; color: #d7c18e; font: 600 10px/1.4 var(--serif); letter-spacing: .2em; text-align: center; }
+    .share-dialog .share-heading { margin: 0 0 13px; font-size: clamp(36px, 9vw, 45px); }
+    .share-dialog .share-panel { width: 100%; margin: 0; padding: 0; border: 0; background: transparent; }
+    .share-dialog .share-label { margin-bottom: 10px; }
+    .share-dialog .share-row { gap: 8px; }
+    .share-dialog .share-input { border-radius: 11px; }
+    .share-dialog .share-button { min-width: 93px; border-radius: 11px; }
+    .share-dialog .share-feedback { min-height: 1.25em; }
+    .share-dialog .share-options { margin-top: 10px; padding-top: 12px; }
+    .social-button { border-radius: 11px; }
+    .social-button svg { width: 17px; height: 17px; flex: 0 0 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .social-button.facebook svg, .social-button.x-social svg, .social-button.telegram svg { fill: currentColor; stroke: none; }
+    .social-button.instagram svg .icon-fill { fill: currentColor; stroke: none; }
+    .social-button.whatsapp svg { stroke-width: 1.5; }
+    .copy-link-button { border-radius: 10px; }
+    .sound-toggle { min-height: 38px; }
+    @media (max-width: 420px) {
+      .share-dialog { padding: 27px 16px 18px; border-radius: 19px; }
+      .share-fab { right: 14px; bottom: 14px; min-height: 46px; }
+      .social-grid { gap: 7px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .share-fab, .share-dialog, .share-modal { transition: none !important; }
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (min-width: 700px) {
+      .hero { transform: translate(-50%, -54%); }
+      .headline { font-size: clamp(110px, 12vw, 164px); }
+      .headline span:last-child { font-size: .88em; }
+      .open-control { bottom: calc(38px + var(--safe-bottom)); }
+    }
+
+    @media (max-height: 650px) {
+      .hero { transform: translate(-50%, -56%) scale(.84); }
+      .headline { margin-top: 10px; }
+      .hero-note { margin-top: 15px; }
+      .open-control { bottom: calc(12px + var(--safe-bottom)); transform: translateX(-50%) scale(.92); transform-origin: bottom center; }
+      .letter { padding-top: 24px; padding-bottom: 19px; }
+      .letter-ornament { margin-bottom: 9px; }
+      .letter-title { font-size: 55px; }
+      .letter-copy { font-size: 18px; line-height: 1.4; }
+      .letter-wish { margin-top: 11px; font-size: 14px; }
+      .share-panel { margin-top: 17px; padding-top: 12px; }
+      .return-button { margin-top: 10px; }
+    }
+
+    @media (max-width: 360px) {
+      .headline { font-size: clamp(65px, 18.5vw, 78px); }
+      .hero-note { margin-top: 17px; }
+      .slider-label { font-size: 10px; letter-spacing: .12em; }
+      .sound-toggle { top: calc(8px + var(--safe-top)); right: 8px; }
+      .letter { padding-right: 15px; padding-left: 15px; }
+      .share-row { gap: 6px; }
+      .share-button { min-width: 76px; padding: 0 11px; }
+      .social-grid { gap: 6px; }
+      .social-button { min-height: 38px; padding: 6px 5px; font-size: 12px; }
+    }
+
+
+    /* Keep the complete botanical composition visible on wide screens. */
+    @media (min-aspect-ratio: 1/1) {
+      .artwork { object-fit: contain; }
+      .hero { width: min(76vw, 760px); }
+      .open-control { bottom: max(22px, calc(24px + var(--safe-bottom))); }
+    }
+    @media (max-width: 520px) {
+      .artwork { object-fit: contain; }
+      .letter { width: min(100%, 570px); }
+      .letter-copy { font-size: clamp(18px, 4.9vw, 22px); }
+    }
+    @media (min-width: 900px) {
+      .letter { max-width: 650px; }
+      .letter-copy { max-width: 510px; font-size: 24px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="scene" id="scene">
+    <div class="paper-grain" aria-hidden="true"></div>
+
+    <!-- Original vector decorations: no stock-image dependency. -->
+    <svg class="artwork" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid meet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="champagne" cx="34%" cy="27%" r="75%">
+          <stop offset="0" stop-color="#fff0d9"/><stop offset=".34" stop-color="#d9b08d"/><stop offset=".72" stop-color="#b17e58"/><stop offset="1" stop-color="#755039"/>
+        </radialGradient>
+        <radialGradient id="blush" cx="31%" cy="25%" r="75%">
+          <stop offset="0" stop-color="#fff5f1"/><stop offset=".38" stop-color="#e5bfc0"/><stop offset=".76" stop-color="#bd858b"/><stop offset="1" stop-color="#80555c"/>
+        </radialGradient>
+        <radialGradient id="copper" cx="32%" cy="24%" r="78%">
+          <stop offset="0" stop-color="#ffe0a8"/><stop offset=".33" stop-color="#e88743"/><stop offset=".72" stop-color="#a94b1f"/><stop offset="1" stop-color="#572b1b"/>
+        </radialGradient>
+        <radialGradient id="silver" cx="30%" cy="23%" r="78%">
+          <stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#c8ccce"/><stop offset=".72" stop-color="#747b7d"/><stop offset="1" stop-color="#353d40"/>
+        </radialGradient>
+        <linearGradient id="goldStar" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#fff4cf"/><stop offset=".45" stop-color="#d5b36c"/><stop offset="1" stop-color="#8f6c32"/>
+        </linearGradient>
+        <linearGradient id="pineNeedle" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#6f8b60"/><stop offset=".55" stop-color="#315a39"/><stop offset="1" stop-color="#183a28"/>
+        </linearGradient>
+        <filter id="ornamentShadow" x="-40%" y="-40%" width="180%" height="190%">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/>
+          <feOffset dy="4" result="offset"/>
+          <feComponentTransfer><feFuncA type="linear" slope=".2"/></feComponentTransfer>
+          <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <g id="pineSprig" fill="none" stroke-linecap="round">
+          <path d="M0 0 C34 14 67 34 119 67" stroke="#35583a" stroke-width="3.1"/>
+          <g stroke="url(#pineNeedle)" stroke-width="2.1">
+            <path d="M12 5 L1 -13 M17 8 L7 -15 M23 11 L15 -12 M29 15 L24 -8 M35 18 L31 -5 M42 22 L40 0 M49 26 L49 4 M56 30 L57 9 M63 34 L66 14 M70 38 L75 18 M78 43 L84 24 M87 49 L94 30 M96 55 L105 36"/>
+            <path d="M12 5 L0 19 M19 9 L5 26 M26 13 L13 31 M34 17 L21 38 M42 22 L31 43 M50 27 L40 49 M59 32 L50 55 M68 37 L61 60 M78 43 L72 65 M88 49 L84 69 M98 56 L96 74"/>
+          </g>
+          <g stroke="#78906a" stroke-width=".75" opacity=".75">
+            <path d="M14 5 L3 -11 M31 16 L26 -6 M49 27 L48 7 M67 37 L72 20 M84 47 L91 33 M19 9 L7 24 M42 22 L32 41 M62 34 L55 52 M83 47 L79 65"/>
+          </g>
+        </g>
+        <g id="goldStarShape">
+          <path d="M0 -17 L4 -5 L17 0 L4 4 L0 17 L-4 4 L-17 0 L-4 -5Z" fill="url(#goldStar)" stroke="#9d7a3f" stroke-width=".7"/>
+          <path d="M0 -13 L2 0 L0 13 L-2 0Z" fill="#fff4d4" opacity=".55"/>
+        </g>
+        <g id="redStarShape">
+          <path d="M0 -16 C2 -5 5 -2 16 0 C5 2 2 5 0 16 C-2 5 -5 2 -16 0 C-5 -2 -2 -5 0 -16Z" fill="#bb3b46"/>
+        </g>
+        <g id="greenStarShape">
+          <path d="M0 -15 L2 -4 L11 -9 L5 -1 L15 0 L5 2 L11 10 L2 5 L0 15 L-2 5 L-11 10 L-5 2 L-15 0 L-5 -1 L-11 -9 L-2 -4Z" fill="#315b3d"/>
+        </g>
+        <g id="baubleCap">
+          <path d="M-5 -15 V-20 Q0 -23 5 -20 V-15Z" fill="#9c825b" stroke="#806b4d" stroke-width=".7"/>
+          <path d="M-3 -20 Q0 -25 3 -20" fill="none" stroke="#9c825b" stroke-width="1.3"/>
+        </g>
+      </defs>
+
+      <!-- Upper garland and evergreen corners -->
+      <g opacity=".98">
+        <use href="#pineSprig" transform="translate(-23 2) rotate(8) scale(1.17)"/>
+        <use href="#pineSprig" transform="translate(407 0) scale(-1 1) rotate(8) scale(1.14)"/>
+        <use href="#pineSprig" transform="translate(4 80) rotate(-13) scale(.62)" opacity=".72"/>
+        <use href="#pineSprig" transform="translate(386 96) scale(-1 1) rotate(-12) scale(.62)" opacity=".72"/>
+      </g>
+      <path d="M-10 55 C63 -15 113 4 180 43 S300 63 402 5" fill="none" stroke="#a38a59" stroke-width="1.1" opacity=".8"/>
+      <path d="M-10 55 C63 -15 113 4 180 43 S300 63 402 5" fill="none" stroke="#d9c69d" stroke-width="3.4" stroke-linecap="round" stroke-dasharray=".5 7"/>
+      <path d="M-7 66 C67 -3 120 17 184 54 S310 74 398 17" fill="none" stroke="#b6a176" stroke-width="1.4" stroke-dasharray="1 9" opacity=".5"/>
+
+      <!-- Top ornaments -->
+      <g class="ornament-sway" filter="url(#ornamentShadow)" transform="translate(51 34)">
+        <use href="#baubleCap"/><circle cy="1" r="19" fill="url(#champagne)"/><ellipse cx="-7" cy="-7" rx="5" ry="8" fill="#fff" opacity=".3" transform="rotate(-28 -7 -7)"/>
+      </g>
+      <g class="ornament-sway reverse" filter="url(#ornamentShadow)" transform="translate(266 62) scale(.78)">
+        <use href="#baubleCap"/><circle cy="1" r="19" fill="url(#copper)"/><path d="M-9 -7 Q-2 -17 5 -8" fill="none" stroke="#fff2d7" stroke-width="2" opacity=".5"/>
+      </g>
+      <g class="ornament-sway" filter="url(#ornamentShadow)" transform="translate(342 146) scale(.71)">
+        <use href="#baubleCap"/><circle cy="1" r="19" fill="url(#blush)"/><ellipse cx="-7" cy="-7" rx="5" ry="8" fill="#fff" opacity=".38" transform="rotate(-28 -7 -7)"/>
+      </g>
+      <g class="ornament-sway reverse" filter="url(#ornamentShadow)" transform="translate(35 218) scale(.68)">
+        <use href="#baubleCap"/><circle cy="1" r="19" fill="url(#silver)"/><path d="M-12 -8 L9 11 M-10 10 L10 -9 M-15 0 L15 0" stroke="#fff" stroke-width="1.6" opacity=".32"/>
+      </g>
+      <use href="#goldStarShape" transform="translate(190 52) scale(.94)" filter="url(#ornamentShadow)"/>
+
+      <!-- Scattered star details -->
+      <use href="#redStarShape" class="twinkle" transform="translate(112 71) scale(.62)"/>
+      <use href="#greenStarShape" class="twinkle delay" transform="translate(48 340) scale(.77)"/>
+      <use href="#redStarShape" class="twinkle delay" transform="translate(353 374) scale(1.04)"/>
+      <use href="#greenStarShape" class="twinkle" transform="translate(341 525) scale(.72)"/>
+      <use href="#redStarShape" class="twinkle" transform="translate(34 584) scale(.55)"/>
+      <use href="#greenStarShape" class="twinkle delay" transform="translate(53 745) scale(.62)"/>
+      <circle cx="98" cy="276" r="4" fill="#426649"/>
+      <circle cx="320" cy="294" r="4" fill="#426649"/>
+      <circle cx="62" cy="673" r="3.5" fill="#426649"/>
+      <circle cx="287" cy="727" r="3.3" fill="#426649"/>
+
+      <!-- Lower ornaments and garland -->
+      <g class="ornament-sway reverse" filter="url(#ornamentShadow)" transform="translate(35 705) scale(.67)">
+        <use href="#baubleCap"/><circle cy="1" r="19" fill="url(#champagne)"/><ellipse cx="-7" cy="-7" rx="5" ry="8" fill="#fff" opacity=".3"/>
+      </g>
+      <g class="ornament-sway" filter="url(#ornamentShadow)" transform="translate(328 665) scale(.77)">
+        <use href="#baubleCap"/><circle cy="1" r="19" fill="url(#copper)"/><path d="M-9 -7 Q-2 -17 5 -8" fill="none" stroke="#fff2d7" stroke-width="2" opacity=".5"/>
+      </g>
+      <g class="ornament-sway reverse" filter="url(#ornamentShadow)" transform="translate(159 779) scale(.67)">
+        <use href="#baubleCap"/><circle cy="1" r="19" fill="url(#blush)"/><ellipse cx="-7" cy="-7" rx="5" ry="8" fill="#fff" opacity=".38"/>
+      </g>
+      <g class="ornament-sway" filter="url(#ornamentShadow)" transform="translate(76 800) scale(.58)">
+        <use href="#baubleCap"/><circle cy="1" r="19" fill="url(#silver)"/><path d="M-12 -8 L9 11 M-10 10 L10 -9 M-15 0 L15 0" stroke="#fff" stroke-width="1.6" opacity=".32"/>
+      </g>
+      <g class="ornament-sway reverse" filter="url(#ornamentShadow)" transform="translate(278 808) scale(.93)">
+        <use href="#baubleCap"/><circle cy="1" r="19" fill="url(#champagne)"/><ellipse cx="-7" cy="-7" rx="5" ry="8" fill="#fff" opacity=".32"/>
+      </g>
+      <use href="#goldStarShape" transform="translate(23 633) scale(.78)" filter="url(#ornamentShadow)"/>
+      <use href="#goldStarShape" transform="translate(352 766) scale(.88)" filter="url(#ornamentShadow)"/>
+
+      <path d="M-8 730 C69 788 123 821 196 777 S318 728 405 780" fill="none" stroke="#a38a59" stroke-width="1.1" opacity=".8"/>
+      <path d="M-8 730 C69 788 123 821 196 777 S318 728 405 780" fill="none" stroke="#d9c69d" stroke-width="3.4" stroke-linecap="round" stroke-dasharray=".5 7"/>
+      <path d="M-8 745 C72 802 124 836 197 793 S318 746 405 796" fill="none" stroke="#b6a176" stroke-width="1.4" stroke-dasharray="1 9" opacity=".5"/>
+
+      <!-- Lower corner pine -->
+      <use href="#pineSprig" transform="translate(-28 770) rotate(-34) scale(1.02)"/>
+      <use href="#pineSprig" transform="translate(417 769) scale(-1 1) rotate(-36) scale(1.02)"/>
+      <use href="#pineSprig" transform="translate(-15 842) rotate(-12) scale(.7)" opacity=".8"/>
+      <use href="#pineSprig" transform="translate(402 842) scale(-1 1) rotate(-12) scale(.7)" opacity=".8"/>
+    </svg>
+
+    <canvas class="snow-canvas" id="snow-canvas" aria-hidden="true"></canvas>
+
+    <audio id="bg-music" src="/joy-to-the-world.mp3" autoplay loop preload="auto" playsinline></audio>
+    <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Play Christmas music">
+      <span class="sound-icon" aria-hidden="true">♫</span>
+      <span id="sound-label">Music loading</span>
+    </button>
+
+    <section class="hero" aria-labelledby="main-title">
+      <div class="eyebrow" id="eyebrow">Wishing you a</div>
+      <h1 class="headline" id="main-title"><span>Merry</span><span>Christmas</span></h1>
+      <p class="hero-note">A little wish, wrapped with love.</p>
+      <p class="recipient-tag" id="recipient-tag"></p>
+    </section>
+
+    <div class="open-control" id="open-control">
+      <div class="slider-track" id="slider-track" aria-label="Slide to open your Christmas wish">
+        <div class="slider-fill" id="slider-fill" aria-hidden="true"></div>
+        <span class="slider-label" id="slider-label">Slide to open your Christmas wish</span>
+        <div class="slider-thumb" id="slider-thumb" role="slider" tabindex="0"
+             aria-label="Slide to open your Christmas wish" aria-valuemin="0" aria-valuemax="100"
+             aria-valuenow="0" aria-valuetext="Not opened">
+          <span aria-hidden="true">➜</span>
+        </div>
+      </div>
+      <button class="tap-fallback" id="tap-open" type="button">or tap here to open</button>
+    </div>
+
+    <p class="sr-only" id="status" aria-live="polite" aria-atomic="true"></p>
+  </main>
+
+  <!-- The message is kept separate from the cover so the reveal feels like opening a letter. -->
+  <section class="reveal" id="reveal" role="dialog" aria-modal="true" aria-labelledby="letter-title" aria-hidden="true" hidden>
+    <article class="letter">
+      <div class="letter-ornament" aria-hidden="true"><span></span><b class="star">✦</b><span></span></div>
+      <h2 class="letter-title" id="letter-title">A Christmas Welcome</h2>
+      <p class="letter-recipient" id="letter-recipient">Dear friend, you are warmly welcome</p>
+      <p class="letter-copy" id="letter-copy">Welcome to a little moment of Christmas joy. May your home be filled with warmth, your heart with peace, and your days with the laughter of those you love. May this season bring beautiful memories and a New Year bright with hope.</p>
+      <p class="letter-wish">May the joy of Christmas find a home in your heart.</p>
+      <p class="letter-signoff" id="letter-signoff">With love and Christmas cheer</p>
+
+
+      <button class="return-button" id="return-button" type="button">Return to card</button>
+    </article>
+
+    <button class="share-fab" id="share-fab" type="button" aria-label="Share this Christmas wish" aria-haspopup="dialog" aria-controls="share-modal">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" /></svg>
+      <span>Share the joy</span>
+    </button>
+
+    <div class="share-modal" id="share-modal" role="dialog" aria-modal="true" aria-labelledby="share-modal-title" aria-hidden="true" hidden>
+      <section class="share-dialog">
+        <button class="share-close" id="share-close" type="button" aria-label="Close share window">×</button>
+        <div class="share-dialog-kicker">PASS THE WARMTH ALONG</div>
+        <h3 class="share-heading" id="share-modal-title">Share a little joy</h3>
+        <form class="share-panel" id="share-form">
+          <label class="share-label" for="share-name">Your name, so they know who sent it</label>
+          <div class="share-row">
+            <input class="share-input" id="share-name" name="from" type="text" maxlength="40" autocomplete="name" placeholder="Your name" aria-describedby="share-feedback" required />
+            <button class="share-button" type="submit">Continue</button>
+          </div>
+          <p class="share-feedback" id="share-feedback" role="status" aria-live="polite"></p>
+          <div class="share-options" id="share-options" hidden aria-label="Choose where to share your Christmas card">
+            <p class="share-options-title">Choose where to send your wish</p>
+            <div class="social-grid">
+              <button class="social-button whatsapp" type="button" data-share="whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 11.8a8.2 8.2 0 0 1-12.1 7.1L4 20l1.2-3.9a8.2 8.2 0 1 1 15-4.3Z"/><path d="M9 8.4c.2-.4.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.3.1.5-.1.7l-.6.7c-.2.2-.2.4 0 .7.5.8 1.2 1.5 2.1 2 .3.2.5.2.7-.1l.7-.8c.2-.2.4-.3.7-.1l1.5.7c.3.1.4.3.4.5 0 .4-.2 1.1-.7 1.5-.5.4-1.2.6-2 .4-1.1-.3-2.4-1-3.7-2.2-1.1-1-2-2.3-2.3-3.4-.3-.9-.1-1.7.4-2.1Z"/></svg>WhatsApp</button>
+              <button class="social-button facebook" type="button" data-share="facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.8l.4-3.1h-3.2V8c0-.9.3-1.5 1.6-1.5h1.7V3.7c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2h-2.8V13h2.8v8z"/></svg>Facebook</button>
+              <button class="social-button x-social" type="button" data-share="x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 3H21l-6.6 7.5L22.2 21h-6.1l-4.8-6.3L5.8 21H3.7l7.1-8.1L3.2 3h6.3l4.4 5.9L18.9 3Zm-1.1 16.1H19L8.2 4.8H6.9z"/></svg>X</button>
+              <button class="social-button telegram" type="button" data-share="telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 4-3.2 16c-.2 1.1-.8 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8L17.2 7c.4-.4-.1-.6-.6-.2L6.2 13.4l-4.6-1.4c-1-.3-1-.9.2-1.4L19.7 3.7c.9-.3 1.6.2 1.3 1.3Z"/></svg>Telegram</button>
+              <button class="social-button instagram" type="button" data-share="instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle class="icon-fill" cx="17.7" cy="6.5" r="1.1"/></svg>Instagram</button>
+              <button class="social-button more-apps" type="button" data-share="native"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4h7v7M20 4l-9 9M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg>More apps</button>
+            </div>
+            <button class="copy-link-button" type="button" id="copy-link">Copy personalized link</button>
+            <p class="share-hint">Instagram and other installed apps open through your phone’s share menu.</p>
+          </div>
+        </form>
+      </section>
+    </div>
+  </section>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const $ = (selector) => document.querySelector(selector);
+      const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+      const params = new URLSearchParams(window.location.search);
+
+      function cleanName(value) {
+        return String(value || "")
+          .replace(/[\u0000-\u001F\u007F]/g, "")
+          .replace(/\s+/g, " ")
+          .trim()
+          .slice(0, 40);
+      }
+
+      const recipientName = cleanName(params.get("to"));
+      const senderName = cleanName(params.get("from"));
+
+      // Text is assigned with textContent so names from a URL can never inject markup.
+      if (recipientName) {
+        $("#recipient-tag").textContent = `A CHRISTMAS WISH FOR ${recipientName}`;
+        $("#letter-recipient").textContent = `Welcome, ${recipientName} — this wish is for you`;
+        $("#letter-copy").textContent = `Welcome to a little moment of Christmas joy, ${recipientName}. May your home be filled with warmth, your heart with peace, and your days with the laughter of those you love. May this season bring beautiful memories and a New Year bright with hope.`;
+      }
+      if (senderName) {
+        $("#letter-signoff").textContent = `With love, ${senderName}`;
+        document.title = `${senderName} wishes you a Merry Christmas`;
+      }
+
+      // ---- Snowfall: capped device-pixel ratio and particle count keep it light. ----
+      const canvas = $("#snow-canvas");
+      const ctx = canvas.getContext("2d", { alpha: true });
+      let flakes = [];
+      let frameId = 0;
+      let lastFrame = 0;
+      const maxFlakes = Math.min(
+        window.innerWidth <= 600 ? 26 : 36,
+        Math.max(16, Math.round(window.innerWidth / (window.innerWidth <= 600 ? 17 : 13)))
+      );
+      let cardRevealed = false;
+
+      function resizeSnow() {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        flakes = Array.from({ length: maxFlakes }, () => ({
+          x: Math.random() * rect.width,
+          y: Math.random() * rect.height,
+          radius: .45 + Math.random() * 1.3,
+          speed: .08 + Math.random() * .22,
+          drift: (Math.random() - .5) * .12,
+          phase: Math.random() * Math.PI * 2,
+          alpha: .18 + Math.random() * .42
+        }));
+        if (reducedMotion) drawSnow();
+      }
+
+      function drawSnow() {
+        const width = canvas.clientWidth;
+        const height = canvas.clientHeight;
+        ctx.clearRect(0, 0, width, height);
+        for (const flake of flakes) {
+          ctx.beginPath();
+          ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(183, 190, 177, ${flake.alpha})`;
+          ctx.fill();
+        }
+      }
+
+      function animateSnow(timestamp = 0) {
+        if (document.hidden || reducedMotion || cardRevealed) return;
+        if (timestamp - lastFrame > 62) {
+          const width = canvas.clientWidth;
+          const height = canvas.clientHeight;
+          ctx.clearRect(0, 0, width, height);
+          for (const flake of flakes) {
+            ctx.beginPath();
+            ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(183, 190, 177, ${flake.alpha})`;
+            ctx.fill();
+            flake.y += flake.speed;
+            flake.x += flake.drift + Math.sin((flake.y * .008) + flake.phase) * .06;
+            if (flake.y > height + 4) { flake.y = -5; flake.x = Math.random() * width; }
+            if (flake.x > width + 5) flake.x = -4;
+            if (flake.x < -5) flake.x = width + 4;
+          }
+          lastFrame = timestamp;
+        }
+        frameId = requestAnimationFrame(animateSnow);
+      }
+
+      function startSnow() {
+        cancelAnimationFrame(frameId);
+        if (!document.hidden && !reducedMotion && !cardRevealed) frameId = requestAnimationFrame(animateSnow);
+        else drawSnow();
+      }
+
+      resizeSnow();
+      startSnow();
+      window.addEventListener("resize", () => { resizeSnow(); startSnow(); }, { passive: true });
+      document.addEventListener("visibilitychange", startSnow);
+
+      // ---- Joy to the World: autoplay where permitted, retry on first visitor gesture. ----
+      const soundToggle = $("#sound-toggle");
+      const soundLabel = $("#sound-label");
+      const bgMusic = $("#bg-music");
+      let musicStarted = false;
+      bgMusic.volume = 0.34;
+
+      function syncMusicButton() {
+        const playing = !bgMusic.paused;
+        soundToggle.setAttribute("aria-pressed", String(playing));
+        soundToggle.setAttribute("aria-label", playing ? "Pause Christmas music" : "Play Christmas music");
+        soundLabel.textContent = playing ? "Music on" : (musicStarted ? "Music paused" : "Tap for music");
+      }
+
+      async function attemptMusic() {
+        if (!bgMusic.paused) return true;
+        try {
+          await bgMusic.play();
+          musicStarted = true;
+          syncMusicButton();
+          return true;
+        } catch (error) {
+          syncMusicButton();
+          return false;
+        }
+      }
+
+      // Autoplay is requested on page load. Browsers that block audible autoplay
+      // will start the track on the first genuine tap/key action instead.
+      attemptMusic();
+      const firstGesture = (event) => {
+        if (event.target === soundToggle) return;
+        attemptMusic();
+        document.removeEventListener("pointerdown", firstGesture, true);
+        document.removeEventListener("keydown", firstGesture, true);
+      };
+      document.addEventListener("pointerdown", firstGesture, true);
+      document.addEventListener("keydown", firstGesture, true);
+      bgMusic.addEventListener("play", syncMusicButton);
+      bgMusic.addEventListener("pause", syncMusicButton);
+      bgMusic.addEventListener("error", () => { soundLabel.textContent = "Music unavailable"; });
+      soundToggle.addEventListener("click", async () => {
+        if (bgMusic.paused) await attemptMusic();
+        else { bgMusic.pause(); syncMusicButton(); }
+      });
+
+      // ---- Sparkle burst, used only when the recipient chooses to open the card. ----
+      function burst(x, y, count = 14) {
+        if (reducedMotion) return;
+        const colors = ["#e5c98e", "#fff1ce", "#c78b76", "#66866a", "#b83c43"];
+        for (let i = 0; i < count; i++) {
+          const particle = document.createElement("i");
+          const angle = (Math.PI * 2 * i / count) + (Math.random() - .5) * .35;
+          const distance = 24 + Math.random() * 48;
+          particle.className = "sparkle";
+          particle.style.left = `${x}px`;
+          particle.style.top = `${y}px`;
+          particle.style.setProperty("--dx", `${Math.cos(angle) * distance}px`);
+          particle.style.setProperty("--dy", `${Math.sin(angle) * distance}px`);
+          particle.style.setProperty("--sparkle-color", colors[i % colors.length]);
+          particle.style.animationDelay = `${Math.random() * 220}ms`;
+          document.body.appendChild(particle);
+          particle.addEventListener("animationend", () => particle.remove(), { once: true });
+        }
+      }
+
+      // ---- Slider interaction: pointer, touch, keyboard and tap fallback. ----
+      const openControl = $("#open-control");
+      const track = $("#slider-track");
+      const thumb = $("#slider-thumb");
+      const fill = $("#slider-fill");
+      const label = $("#slider-label");
+      const tapOpen = $("#tap-open");
+      const reveal = $("#reveal");
+      const returnButton = $("#return-button");
+      const status = $("#status");
+      let dragStartX = 0;
+      let dragStartOffset = 0;
+      let offset = 0;
+      let dragging = false;
+      let opened = false;
+      let previousFocus = null;
+
+      function maxOffset() {
+        return Math.max(0, track.clientWidth - thumb.offsetWidth - 12);
+      }
+
+      function setSlider(nextOffset) {
+        const max = maxOffset();
+        offset = Math.max(0, Math.min(nextOffset, max));
+        const progress = max ? offset / max : 0;
+        thumb.style.transform = `translateX(${offset}px)`;
+        fill.style.width = `${Math.min(track.clientWidth - 10, offset + 48)}px`;
+        label.style.opacity = String(Math.max(0, 1 - progress * 1.45));
+        thumb.setAttribute("aria-valuenow", String(Math.round(progress * 100)));
+        thumb.setAttribute("aria-valuetext", `${Math.round(progress * 100)} percent`);
+      }
+
+      function resetSlider() {
+        thumb.style.transition = "transform .28s ease";
+        fill.style.transition = "width .28s ease";
+        setSlider(0);
+        window.setTimeout(() => {
+          thumb.style.transition = "";
+          fill.style.transition = "";
+        }, 300);
+      }
+
+      function openCard() {
+        if (opened) return;
+        opened = true;
+        cardRevealed = true;
+        cancelAnimationFrame(frameId);
+        previousFocus = document.activeElement;
+        openControl.classList.add("is-hidden");
+        reveal.hidden = false;
+        $("#scene").inert = true;
+        reveal.setAttribute("aria-hidden", "false");
+        requestAnimationFrame(() => reveal.classList.add("is-visible"));
+        status.textContent = "Your Christmas message is open.";
+        burst(window.innerWidth / 2, window.innerHeight * .53, 14);
+        window.setTimeout(() => returnButton.focus(), 250);
+      }
+
+      function closeCard() {
+        if (!opened) return;
+        opened = false;
+        cardRevealed = false;
+        reveal.classList.remove("is-visible");
+        reveal.setAttribute("aria-hidden", "true");
+        $("#scene").inert = false;
+        window.setTimeout(() => { reveal.hidden = true; }, 340);
+        openControl.classList.remove("is-hidden");
+        resetSlider();
+        startSnow();
+        status.textContent = "Returned to the Christmas card cover.";
+        if (previousFocus && typeof previousFocus.focus === "function") previousFocus.focus();
+        else thumb.focus();
+      }
+
+      track.addEventListener("click", (event) => {
+        if (opened) return;
+        // A tap/click anywhere on the slider is an intentional open action.
+        if (event.detail !== 0 || event.target === track || event.target === fill || event.target === label) openCard();
+      });
+
+      thumb.addEventListener("pointerdown", (event) => {
+        if (opened || event.button !== 0) return;
+        dragging = true;
+        dragStartX = event.clientX;
+        dragStartOffset = offset;
+        thumb.setPointerCapture(event.pointerId);
+        event.preventDefault();
+      });
+
+      thumb.addEventListener("pointermove", (event) => {
+        if (!dragging) return;
+        setSlider(dragStartOffset + (event.clientX - dragStartX));
+      });
+
+      function finishDrag() {
+        if (!dragging) return;
+        dragging = false;
+        // Releasing the thumb opens even when the user simply tapped without sliding.
+        openCard();
+      }
+      thumb.addEventListener("pointerup", finishDrag);
+      thumb.addEventListener("pointercancel", finishDrag);
+      thumb.addEventListener("lostpointercapture", finishDrag);
+
+      thumb.addEventListener("keydown", (event) => {
+        const step = Math.max(12, maxOffset() * .1);
+        if (["ArrowRight", "ArrowUp"].includes(event.key)) {
+          event.preventDefault(); setSlider(offset + step);
+        } else if (["ArrowLeft", "ArrowDown"].includes(event.key)) {
+          event.preventDefault(); setSlider(offset - step);
+        } else if (event.key === "Home") {
+          event.preventDefault(); resetSlider();
+        } else if (event.key === "End") {
+          event.preventDefault(); setSlider(maxOffset()); openCard();
+        } else if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault(); openCard();
+        }
+        if (offset / Math.max(1, maxOffset()) >= .78) openCard();
+      });
+
+      tapOpen.addEventListener("click", openCard);
+      returnButton.addEventListener("click", closeCard);
+      document.addEventListener("keydown", (event) => {
+        if (!opened) return;
+        if (event.key === "Escape") {
+          if (!shareModal.hidden) closeShareModal();
+          else closeCard();
+          return;
+        }
+        // Keep keyboard focus inside the active dialog while the card is open.
+        if (event.key === "Tab") {
+          const focusable = Array.from(reveal.querySelectorAll("button:not([disabled]), input:not([disabled])"))
+            .filter((el) => !el.closest("[hidden]") && el.offsetParent !== null);
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+      });
+
+      // ---- Build and share a sender-personalized link. ----
+      const shareForm = $("#share-form");
+      const shareInput = $("#share-name");
+      const shareFeedback = $("#share-feedback");
+      const shareOptions = $("#share-options");
+      const copyLinkButton = $("#copy-link");
+      const shareFab = $("#share-fab");
+      const shareModal = $("#share-modal");
+      const shareClose = $("#share-close");
+      let previousShareFocus = null;
+
+      function openShareModal() {
+        previousShareFocus = document.activeElement;
+        shareModal.hidden = false;
+        shareModal.setAttribute("aria-hidden", "false");
+        requestAnimationFrame(() => shareModal.classList.add("is-visible"));
+        window.setTimeout(() => shareInput.focus(), 80);
+      }
+
+      function closeShareModal() {
+        if (shareModal.hidden) return;
+        shareModal.classList.remove("is-visible");
+        shareModal.setAttribute("aria-hidden", "true");
+        window.setTimeout(() => { shareModal.hidden = true; }, 230);
+        if (previousShareFocus && typeof previousShareFocus.focus === "function") previousShareFocus.focus();
+      }
+
+      shareFab.addEventListener("click", openShareModal);
+      shareClose.addEventListener("click", closeShareModal);
+      shareModal.addEventListener("click", (event) => {
+        if (event.target === shareModal) closeShareModal();
+      });
+      let personalizedShareUrl = "";
+      let personalizedShareTitle = "";
+      let personalizedShareText = "";
+
+      function setMeta(selector, value) {
+        const meta = document.querySelector(selector);
+        if (meta) meta.setAttribute("content", value);
+      }
+
+      function makeShareUrl(name) {
+        const shareUrl = new URL(window.location.href);
+        // Each person becomes the next sender; don't carry forward the previous recipient or sender.
+        shareUrl.search = "";
+        shareUrl.hash = "";
+        shareUrl.searchParams.set("from", name);
+        return shareUrl.toString();
+      }
+
+      async function copyToClipboard(text) {
+        if (navigator.clipboard?.writeText && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+        const field = document.createElement("textarea");
+        field.value = text;
+        field.setAttribute("readonly", "");
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        field.style.pointerEvents = "none";
+        document.body.appendChild(field);
+        field.select();
+        let copied = false;
+        try { copied = document.execCommand("copy"); } catch (error) { copied = false; }
+        field.remove();
+        return copied;
+      }
+
+      function updatePersonalizedPreview(name) {
+        const title = `${name} wishes you a Merry Christmas`;
+        const description = `${name} has sent you a Christmas wish. Open this beautiful interactive card and pass the joy along.`;
+        document.title = title;
+        setMeta('meta[name="description"]', description);
+        setMeta('meta[property="og:title"]', title);
+        setMeta('meta[property="og:description"]', description);
+        setMeta('meta[name="twitter:title"]', title);
+        setMeta('meta[name="twitter:description"]', description);
+        // Note: social crawlers usually read the original HTML, not JavaScript-updated tags.
+        // The sender is guaranteed in the URL and in the greeting once the page opens.
+      }
+
+      shareForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const name = cleanName(shareInput.value);
+        if (!name) {
+          shareFeedback.textContent = "Enter your name so the next person knows who sent the wish.";
+          shareInput.focus();
+          return;
+        }
+
+        shareInput.value = name;
+        if (window.location.protocol === "file:") {
+          shareFeedback.textContent = "Publish this page on an HTTPS website first. A local file address cannot be opened by people you share it with.";
+          return;
+        }
+
+        personalizedShareUrl = makeShareUrl(name);
+        personalizedShareTitle = `${name} wishes you a Merry Christmas`;
+        personalizedShareText = `${name} wishes you a Merry Christmas. Open this little Christmas card and share the love:`;
+        updatePersonalizedPreview(name);
+        shareOptions.hidden = false;
+
+        shareFeedback.textContent = "Your personal Christmas link is ready. Choose where to send it.";
+        shareOptions.hidden = false;
+      });
+
+      async function shareWithDeviceSheet() {
+        if (!personalizedShareUrl) return;
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: personalizedShareTitle,
+              text: personalizedShareText,
+              url: personalizedShareUrl
+            });
+            shareFeedback.textContent = "Your Christmas wish has been shared.";
+          } catch (error) {
+            if (error?.name !== "AbortError") {
+              shareFeedback.textContent = "Sharing was unavailable. Copy your link or choose another app.";
+            }
+          }
+        } else {
+          const copied = await copyToClipboard(personalizedShareUrl);
+          shareFeedback.textContent = copied
+            ? "Link copied. Paste it into Instagram or another app."
+            : `Copy this link: ${personalizedShareUrl}`;
+        }
+      }
+
+      function openShareWindow(url) {
+        const popup = window.open(url, "_blank");
+        if (!popup) {
+          shareFeedback.textContent = "Your browser blocked the share window. Allow pop-ups or copy the link instead.";
+          return false;
+        }
+        popup.opener = null;
+        shareFeedback.textContent = "Your share window is ready.";
+        return true;
+      }
+
+      shareOptions.addEventListener("click", async (event) => {
+        const button = event.target.closest("[data-share]");
+        if (!button || !personalizedShareUrl) return;
+        const network = button.dataset.share;
+        const url = encodeURIComponent(personalizedShareUrl);
+        const text = encodeURIComponent(personalizedShareText);
+        const title = encodeURIComponent(personalizedShareTitle);
+
+        switch (network) {
+          case "whatsapp":
+            openShareWindow(`https://wa.me/?text=${text}%20${url}`);
+            break;
+          case "facebook":
+            openShareWindow(`https://www.facebook.com/sharer/sharer.php?u=${url}`);
+            break;
+          case "x":
+            openShareWindow(`https://twitter.com/intent/tweet?text=${text}&url=${url}`);
+            break;
+          case "telegram":
+            openShareWindow(`https://t.me/share/url?url=${url}&text=${text}`);
+            break;
+          case "instagram":
+          case "native":
+            await shareWithDeviceSheet();
+            break;
+        }
+      });
+
+      copyLinkButton.addEventListener("click", async () => {
+        if (!personalizedShareUrl) return;
+        try {
+          const copied = await copyToClipboard(personalizedShareUrl);
+          shareFeedback.textContent = copied
+            ? "Personalized link copied. Send it to anyone you love."
+            : `Copy this link: ${personalizedShareUrl}`;
+        } catch (error) {
+          shareFeedback.textContent = `Copy this link: ${personalizedShareUrl}`;
+        }
+      });
+
+      // If opened from a sender's link, show their name on the greeting line above the headline.
+      if (senderName) {
+        $("#eyebrow").textContent = `${senderName} wishes you a`;
+      }
+
+      // Prevent stale animation state if the viewport changes mid-drag.
+      window.addEventListener("resize", () => {
+        if (!opened && !dragging) setSlider(0);
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
