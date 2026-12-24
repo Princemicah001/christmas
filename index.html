@@ -796,6 +796,167 @@
         transition-duration: .01ms !important;
       }
     }
+  
+    /* Scroll-first layout: keep the cover and letter in one natural document. */
+    html, body {
+      width: 100%;
+      height: auto;
+      min-height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+      overscroll-behavior-y: auto;
+    }
+    .scene {
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      min-height: 560px;
+      overflow: hidden;
+    }
+    .open-control {
+      position: absolute;
+      z-index: 9;
+      left: 50%;
+      bottom: calc(24px + var(--safe-bottom));
+      width: min(88vw, 360px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      transform: translateX(-50%);
+    }
+    .read-message {
+      display: inline-flex;
+      width: min(100%, 360px);
+      min-height: 54px;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      padding: 0 22px;
+      border: 1px solid rgba(231,208,158,.82);
+      border-radius: 999px;
+      color: #223728;
+      background: linear-gradient(135deg,#fff7e3,#e5c98d);
+      box-shadow: 0 8px 24px rgba(27,43,27,.17), inset 0 1px 0 rgba(255,255,255,.9);
+      font: 600 17px var(--serif);
+      text-decoration: none;
+    }
+    .read-message-arrow { font: 600 19px/1 system-ui,sans-serif; }
+    .scroll-hint {
+      color: rgba(63,74,57,.85);
+      font: italic 14px var(--serif);
+      text-shadow: 0 1px 5px rgba(255,255,255,.8);
+    }
+    .reveal {
+      position: relative;
+      z-index: 10;
+      inset: auto;
+      display: flex;
+      min-height: 100svh;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: clamp(54px,7vw,86px) 20px calc(48px + var(--safe-bottom));
+      overflow: visible;
+      background:
+        radial-gradient(ellipse at 50% 0%,rgba(79,112,76,.5),transparent 45%),
+        linear-gradient(155deg,#193b29 0%,#10291d 54%,#0b2117 100%);
+      color: #f9f4e8;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: none;
+      overscroll-behavior-y: auto;
+    }
+    .reveal::before,.reveal::after { position:absolute; z-index:0; }
+    .section-topline {
+      position:relative; z-index:1; display:flex; align-items:center; justify-content:center;
+      gap:12px; margin:0 auto 14px; color:#e4c98f;
+      font:600 10px/1.4 var(--serif); letter-spacing:.23em; text-align:center;
+    }
+    .section-topline span { width:32px; height:1px; background:rgba(228,201,143,.5); }
+    .letter {
+      position:relative; z-index:1; width:min(100%,680px); flex:0 0 auto; margin:0 auto;
+      padding:clamp(22px,4vw,42px) clamp(18px,5vw,54px) 28px;
+      border:1px solid rgba(231,208,158,.23); border-radius:22px;
+      background:linear-gradient(145deg,rgba(255,250,236,.075),rgba(255,250,236,.025));
+      box-shadow:0 18px 55px rgba(0,0,0,.13),inset 0 1px 0 rgba(255,255,255,.055);
+      backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+    }
+    .letter::before { inset:0; border-radius:inherit; background:radial-gradient(ellipse at top,rgba(255,248,225,.065),transparent 58%); }
+    .letter::after { margin-top:22px; }
+    .letter-ornament { margin-bottom:13px; }
+    .letter-title { font-size:clamp(52px,10vw,76px); }
+    .letter-recipient { margin:17px 0 14px; }
+    .letter-copy { max-width:520px; font-size:clamp(19px,2.3vw,23px); line-height:1.62; }
+    .letter-wish { max-width:500px; margin:20px auto 0; }
+    .signature-card {
+      width:fit-content; max-width:100%; margin:28px auto 0; padding:13px 28px 16px;
+      border-top:1px solid rgba(226,197,135,.48); border-bottom:1px solid rgba(226,197,135,.25);
+      background:linear-gradient(90deg,transparent,rgba(255,245,218,.055),transparent);
+    }
+    .signature-label { display:block; margin-bottom:5px; color:#ddc58f; font:600 9px/1.4 var(--serif); letter-spacing:.24em; }
+    .letter-signoff {
+      margin:0; color:#fff1cc; font:400 clamp(42px,8vw,62px)/1.14 var(--script);
+      text-wrap:balance; overflow-wrap:anywhere; text-shadow:0 2px 18px rgba(235,211,159,.2);
+    }
+    .share-section {
+      position:relative; z-index:1; width:min(100%,680px);
+      margin:clamp(32px,5vw,48px) auto 0; padding:clamp(23px,4vw,36px);
+      border:1px solid rgba(231,208,158,.42); border-radius:20px;
+      background:linear-gradient(145deg,rgba(255,249,232,.105),rgba(255,249,232,.055));
+      box-shadow:0 16px 42px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.06);
+    }
+    .share-section-head { margin:0 auto 22px; text-align:center; }
+    .share-kicker { color:#ddc58f; font:600 10px/1.4 var(--serif); letter-spacing:.2em; }
+    .share-section-title { margin:5px 0; color:#fff8e9; font:400 clamp(43px,8vw,58px)/1 var(--script); }
+    .share-section-head p { max-width:440px; margin:9px auto 0; color:rgba(255,248,233,.8); font:400 17px/1.5 var(--serif); }
+    .share-panel { width:100%; margin:0 auto; padding:0; border:0; border-radius:0; background:transparent; text-align:left; }
+    .share-label { display:block; margin:0 0 8px; color:#f4e6c6; font:600 11px/1.4 var(--serif); letter-spacing:.14em; text-transform:uppercase; }
+    .share-input {
+      display:block; width:100%; min-height:58px; padding:0 17px;
+      border:1px solid rgba(229,204,151,.9); border-radius:12px; color:#26382b;
+      background:#fffaf0; box-shadow:0 5px 16px rgba(0,0,0,.12),inset 0 1px 2px rgba(25,40,27,.05);
+      font:600 19px/1.2 var(--serif); letter-spacing:.015em; transition:border-color .12s ease,box-shadow .12s ease;
+    }
+    .share-input:focus { border-color:#f1d18e; outline:none; box-shadow:0 0 0 3px rgba(226,197,135,.2),0 5px 16px rgba(0,0,0,.12); }
+    .share-input::placeholder { color:#8b8d7d; font-weight:400; }
+    .sender-preview-card {
+      display:grid; gap:5px; margin:13px 0 0; padding:14px 17px;
+      border:1px solid rgba(231,208,158,.27); border-radius:12px;
+      background:rgba(5,19,12,.18); text-align:center;
+    }
+    .sender-preview-label { color:#ddc58f; font:600 9px/1.4 var(--serif); letter-spacing:.18em; }
+    .sender-preview-name { color:#fff0cb; font:400 clamp(32px,6vw,43px)/1.1 var(--script); overflow-wrap:anywhere; }
+    .share-feedback { min-height:1.4em; margin:11px 0 0; color:rgba(246,232,199,.87); font:400 14px/1.4 var(--serif); text-align:center; }
+    .share-options { margin-top:19px; padding-top:17px; border-top:1px solid rgba(231,208,158,.23); }
+    .share-options-title { margin:0 0 12px; color:#f2e4c4; font:500 16px/1.4 var(--serif); text-align:center; }
+    .social-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+    .social-button { min-height:48px; justify-content:center; border:1px solid rgba(231,208,158,.29); border-radius:11px; color:#fff9ed; background:rgba(255,255,255,.07); font:500 14px var(--serif); }
+    .social-button:disabled,.copy-link-button:disabled { opacity:.38; cursor:not-allowed; filter:grayscale(.3); }
+    .social-button:not(:disabled):hover { background:rgba(255,255,255,.15); border-color:rgba(231,208,158,.58); }
+    .copy-link-button { width:100%; min-height:48px; margin-top:11px; border-radius:11px; color:#203827; background:linear-gradient(135deg,#fff5d9,#e6c98d); font:600 16px var(--serif); }
+    .share-hint { color:rgba(245,229,195,.67); font-size:12px; text-align:center; }
+    .return-button { position:relative; z-index:1; margin-top:25px; text-decoration:none; }
+    @media(max-width:560px) {
+      .scene { min-height:min(100svh,900px); }
+      .hero { width:min(94vw,690px); }
+      .headline { font-size:clamp(72px,19vw,112px); }
+      .hero-note { margin-top:19px; }
+      .open-control { bottom:calc(22px + var(--safe-bottom)); width:min(88vw,360px); }
+      .read-message { min-height:52px; font-size:16px; }
+      .reveal { padding-right:15px; padding-left:15px; }
+      .letter { padding:25px 17px 24px; border-radius:17px; }
+      .letter-copy { font-size:19px; line-height:1.52; }
+      .share-section { padding:23px 17px; border-radius:17px; }
+      .social-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      html { scroll-behavior:auto; }
+      .read-message,.share-input,.social-button { transition:none !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -939,55 +1100,48 @@
     </section>
 
     <div class="open-control" id="open-control">
-      <div class="slider-track" id="slider-track" aria-label="Slide to open your Christmas wish">
-        <div class="slider-fill" id="slider-fill" aria-hidden="true"></div>
-        <span class="slider-label" id="slider-label">Slide to open your Christmas wish</span>
-        <div class="slider-thumb" id="slider-thumb" role="slider" tabindex="0"
-             aria-label="Slide to open your Christmas wish" aria-valuemin="0" aria-valuemax="100"
-             aria-valuenow="0" aria-valuetext="Not opened">
-          <span aria-hidden="true">➜</span>
-        </div>
-      </div>
-      <button class="tap-fallback" id="tap-open" type="button">or tap here to open</button>
+      <a class="read-message" href="#reveal" id="read-message">
+        <span>Read your Christmas wish</span><span class="read-message-arrow" aria-hidden="true">↓</span>
+      </a>
+      <span class="scroll-hint">Or simply scroll to continue</span>
     </div>
-
     <p class="sr-only" id="status" aria-live="polite" aria-atomic="true"></p>
   </main>
 
-  <!-- The message is kept separate from the cover so the reveal feels like opening a letter. -->
-  <section class="reveal" id="reveal" role="dialog" aria-modal="true" aria-labelledby="letter-title" aria-hidden="true" hidden>
+  <!-- The letter and share form follow the cover in normal document flow. -->
+  <section class="reveal" id="reveal" aria-labelledby="letter-title">
+    <div class="section-topline"><span></span><b>A MOMENT OF CHRISTMAS JOY</b><span></span></div>
     <article class="letter">
       <div class="letter-ornament" aria-hidden="true"><span></span><b class="star">✦</b><span></span></div>
       <h2 class="letter-title" id="letter-title">A Christmas Welcome</h2>
       <p class="letter-recipient" id="letter-recipient">Dear friend, you are warmly welcome</p>
       <p class="letter-copy" id="letter-copy">Welcome to a little moment of Christmas joy. May your home be filled with warmth, your heart with peace, and your days with the laughter of those you love. May this season bring beautiful memories and a New Year bright with hope.</p>
       <p class="letter-wish">May the joy of Christmas find a home in your heart.</p>
-      <p class="letter-signoff" id="letter-signoff">With love and Christmas cheer</p>
-
-
-      <button class="return-button" id="return-button" type="button">Return to card</button>
+      <div class="signature-card">
+        <span class="signature-label">WITH LOVE FROM</span>
+        <p class="letter-signoff" id="letter-signoff">Christmas cheer</p>
+      </div>
     </article>
 
-    <button class="share-fab" id="share-fab" type="button" aria-label="Share this Christmas wish" aria-haspopup="dialog" aria-controls="share-modal">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" /></svg>
-      <span>Share the joy</span>
-    </button>
-
-    <div class="share-modal" id="share-modal" role="dialog" aria-modal="true" aria-labelledby="share-modal-title" aria-hidden="true" hidden>
-      <section class="share-dialog">
-        <button class="share-close" id="share-close" type="button" aria-label="Close share window">×</button>
-        <div class="share-dialog-kicker">PASS THE WARMTH ALONG</div>
-        <h3 class="share-heading" id="share-modal-title">Share a little joy</h3>
-        <form class="share-panel" id="share-form">
-          <label class="share-label" for="share-name">Your name, so they know who sent it</label>
-          <div class="share-row">
-            <input class="share-input" id="share-name" name="from" type="text" maxlength="40" autocomplete="name" placeholder="Your name" aria-describedby="share-feedback" required />
-            <button class="share-button" type="submit">Continue</button>
-          </div>
-          <p class="share-feedback" id="share-feedback" role="status" aria-live="polite"></p>
-          <div class="share-options" id="share-options" hidden aria-label="Choose where to share your Christmas card">
-            <p class="share-options-title">Choose where to send your wish</p>
-            <div class="social-grid">
+    <section class="share-section" id="share-section" aria-labelledby="share-section-title">
+      <div class="share-section-head">
+        <span class="share-kicker">PASS THE WARMTH ALONG</span>
+        <h3 class="share-section-title" id="share-section-title">Share a little joy</h3>
+        <p>Make this greeting yours, then send it to someone who makes your world brighter.</p>
+      </div>
+      <div class="share-panel" id="share-form">
+        <label class="share-label" for="share-name">Your name</label>
+        <input class="share-input" id="share-name" name="from" type="text" maxlength="40"
+          autocomplete="name" autocapitalize="words" spellcheck="false"
+          placeholder="Enter your name" aria-describedby="share-feedback" />
+        <div class="sender-preview-card" aria-live="polite" aria-atomic="true">
+          <span class="sender-preview-label">YOUR GREETING WILL BE SIGNED</span>
+          <strong class="sender-preview-name" id="sender-preview">With love, your name</strong>
+        </div>
+        <p class="share-feedback" id="share-feedback" role="status" aria-live="polite">Enter your name to prepare your personal Christmas link.</p>
+        <div class="share-options" id="share-options" aria-label="Choose where to share your Christmas card">
+          <p class="share-options-title">Choose where to send your wish</p>
+          <div class="social-grid">
               <button class="social-button whatsapp" type="button" data-share="whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 11.8a8.2 8.2 0 0 1-12.1 7.1L4 20l1.2-3.9a8.2 8.2 0 1 1 15-4.3Z"/><path d="M9 8.4c.2-.4.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.3.1.5-.1.7l-.6.7c-.2.2-.2.4 0 .7.5.8 1.2 1.5 2.1 2 .3.2.5.2.7-.1l.7-.8c.2-.2.4-.3.7-.1l1.5.7c.3.1.4.3.4.5 0 .4-.2 1.1-.7 1.5-.5.4-1.2.6-2 .4-1.1-.3-2.4-1-3.7-2.2-1.1-1-2-2.3-2.3-3.4-.3-.9-.1-1.7.4-2.1Z"/></svg>WhatsApp</button>
               <button class="social-button facebook" type="button" data-share="facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.8l.4-3.1h-3.2V8c0-.9.3-1.5 1.6-1.5h1.7V3.7c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2h-2.8V13h2.8v8z"/></svg>Facebook</button>
               <button class="social-button x-social" type="button" data-share="x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 3H21l-6.6 7.5L22.2 21h-6.1l-4.8-6.3L5.8 21H3.7l7.1-8.1L3.2 3h6.3l4.4 5.9L18.9 3Zm-1.1 16.1H19L8.2 4.8H6.9z"/></svg>X</button>
@@ -995,34 +1149,27 @@
               <button class="social-button instagram" type="button" data-share="instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle class="icon-fill" cx="17.7" cy="6.5" r="1.1"/></svg>Instagram</button>
               <button class="social-button more-apps" type="button" data-share="native"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4h7v7M20 4l-9 9M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg>More apps</button>
             </div>
-            <button class="copy-link-button" type="button" id="copy-link">Copy personalized link</button>
-            <p class="share-hint">Instagram and other installed apps open through your phone’s share menu.</p>
-          </div>
-        </form>
-      </section>
-    </div>
+          <button class="copy-link-button" type="button" id="copy-link" disabled>Copy personalized link</button>
+          <p class="share-hint">Instagram and other installed apps can be reached through your phone’s share menu.</p>
+        </div>
+      </div>
+    </section>
+    <a class="return-button" href="#scene">Back to the beginning ↑</a>
   </section>
-
-  <script>
+<script>
     (() => {
       "use strict";
-
       const $ = (selector) => document.querySelector(selector);
       const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
       const params = new URLSearchParams(window.location.search);
-
-      function cleanName(value) {
-        return String(value || "")
-          .replace(/[\u0000-\u001F\u007F]/g, "")
-          .replace(/\s+/g, " ")
-          .trim()
-          .slice(0, 40);
-      }
+      const cleanName = (value) => String(value || "")
+        .replace(/[\u0000-\u001F\u007F]/g, "")
+        .replace(/\s+/g, " ")
+        .trim()
+        .slice(0, 40);
 
       const recipientName = cleanName(params.get("to"));
       const senderName = cleanName(params.get("from"));
-
-      // Text is assigned with textContent so names from a URL can never inject markup.
       if (recipientName) {
         $("#recipient-tag").textContent = `A CHRISTMAS WISH FOR ${recipientName}`;
         $("#letter-recipient").textContent = `Welcome, ${recipientName} — this wish is for you`;
@@ -1030,38 +1177,18 @@
       }
       if (senderName) {
         $("#letter-signoff").textContent = `With love, ${senderName}`;
+        $("#eyebrow").textContent = `${senderName} wishes you a`;
         document.title = `${senderName} wishes you a Merry Christmas`;
       }
 
-      // ---- Snowfall: capped device-pixel ratio and particle count keep it light. ----
       const canvas = $("#snow-canvas");
       const ctx = canvas.getContext("2d", { alpha: true });
       let flakes = [];
       let frameId = 0;
+      let coverVisible = true;
       let lastFrame = 0;
-      const maxFlakes = Math.min(
-        window.innerWidth <= 600 ? 26 : 36,
-        Math.max(16, Math.round(window.innerWidth / (window.innerWidth <= 600 ? 17 : 13)))
-      );
-      let cardRevealed = false;
-
-      function resizeSnow() {
-        const rect = canvas.getBoundingClientRect();
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
-        canvas.width = Math.round(rect.width * dpr);
-        canvas.height = Math.round(rect.height * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        flakes = Array.from({ length: maxFlakes }, () => ({
-          x: Math.random() * rect.width,
-          y: Math.random() * rect.height,
-          radius: .45 + Math.random() * 1.3,
-          speed: .08 + Math.random() * .22,
-          drift: (Math.random() - .5) * .12,
-          phase: Math.random() * Math.PI * 2,
-          alpha: .18 + Math.random() * .42
-        }));
-        if (reducedMotion) drawSnow();
-      }
+      const maxFlakes = Math.min(window.innerWidth <= 600 ? 26 : 36,
+        Math.max(16, Math.round(window.innerWidth / (window.innerWidth <= 600 ? 17 : 13))));
 
       function drawSnow() {
         const width = canvas.clientWidth;
@@ -1070,24 +1197,34 @@
         for (const flake of flakes) {
           ctx.beginPath();
           ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(183, 190, 177, ${flake.alpha})`;
+          ctx.fillStyle = `rgba(183,190,177,${flake.alpha})`;
           ctx.fill();
         }
       }
-
+      function resizeSnow() {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        flakes = Array.from({ length: maxFlakes }, () => ({
+          x: Math.random() * rect.width, y: Math.random() * rect.height,
+          radius: .45 + Math.random() * 1.3, speed: .08 + Math.random() * .22,
+          drift: (Math.random() - .5) * .12, phase: Math.random() * Math.PI * 2,
+          alpha: .18 + Math.random() * .42
+        }));
+        if (reducedMotion) drawSnow();
+      }
       function animateSnow(timestamp = 0) {
-        if (document.hidden || reducedMotion || cardRevealed) return;
+        if (document.hidden || reducedMotion || !coverVisible) return;
         if (timestamp - lastFrame > 62) {
-          const width = canvas.clientWidth;
-          const height = canvas.clientHeight;
+          const width = canvas.clientWidth, height = canvas.clientHeight;
           ctx.clearRect(0, 0, width, height);
           for (const flake of flakes) {
-            ctx.beginPath();
-            ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(183, 190, 177, ${flake.alpha})`;
-            ctx.fill();
+            ctx.beginPath(); ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(183,190,177,${flake.alpha})`; ctx.fill();
             flake.y += flake.speed;
-            flake.x += flake.drift + Math.sin((flake.y * .008) + flake.phase) * .06;
+            flake.x += flake.drift + Math.sin(flake.y * .008 + flake.phase) * .06;
             if (flake.y > height + 4) { flake.y = -5; flake.x = Math.random() * width; }
             if (flake.x > width + 5) flake.x = -4;
             if (flake.x < -5) flake.x = width + 4;
@@ -1096,47 +1233,40 @@
         }
         frameId = requestAnimationFrame(animateSnow);
       }
-
       function startSnow() {
         cancelAnimationFrame(frameId);
-        if (!document.hidden && !reducedMotion && !cardRevealed) frameId = requestAnimationFrame(animateSnow);
+        if (!document.hidden && !reducedMotion && coverVisible) frameId = requestAnimationFrame(animateSnow);
         else drawSnow();
       }
-
-      resizeSnow();
-      startSnow();
-      window.addEventListener("resize", () => { resizeSnow(); startSnow(); }, { passive: true });
+      function syncCanvas() { resizeSnow(); startSnow(); }
+      syncCanvas();
+      window.addEventListener("resize", syncCanvas, { passive: true });
       document.addEventListener("visibilitychange", startSnow);
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(([entry]) => {
+          coverVisible = entry.isIntersecting;
+          if (coverVisible) startSnow();
+          else { cancelAnimationFrame(frameId); frameId = 0; }
+        }, { threshold: .05 });
+        observer.observe($("#scene"));
+      }
 
-      // ---- Joy to the World: autoplay where permitted, retry on first visitor gesture. ----
       const soundToggle = $("#sound-toggle");
       const soundLabel = $("#sound-label");
       const bgMusic = $("#bg-music");
       let musicStarted = false;
-      bgMusic.volume = 0.34;
-
+      bgMusic.volume = .34;
       function syncMusicButton() {
         const playing = !bgMusic.paused;
         soundToggle.setAttribute("aria-pressed", String(playing));
         soundToggle.setAttribute("aria-label", playing ? "Pause Christmas music" : "Play Christmas music");
         soundLabel.textContent = playing ? "Music on" : (musicStarted ? "Music paused" : "Tap for music");
       }
-
       async function attemptMusic() {
         if (!bgMusic.paused) return true;
-        try {
-          await bgMusic.play();
-          musicStarted = true;
-          syncMusicButton();
-          return true;
-        } catch (error) {
-          syncMusicButton();
-          return false;
-        }
+        try { await bgMusic.play(); musicStarted = true; syncMusicButton(); return true; }
+        catch (error) { syncMusicButton(); return false; }
       }
-
-      // Autoplay is requested on page load. Browsers that block audible autoplay
-      // will start the track on the first genuine tap/key action instead.
       attemptMusic();
       const firstGesture = (event) => {
         if (event.target === soundToggle) return;
@@ -1154,361 +1284,103 @@
         else { bgMusic.pause(); syncMusicButton(); }
       });
 
-      // ---- Sparkle burst, used only when the recipient chooses to open the card. ----
-      function burst(x, y, count = 14) {
-        if (reducedMotion) return;
-        const colors = ["#e5c98e", "#fff1ce", "#c78b76", "#66866a", "#b83c43"];
-        for (let i = 0; i < count; i++) {
-          const particle = document.createElement("i");
-          const angle = (Math.PI * 2 * i / count) + (Math.random() - .5) * .35;
-          const distance = 24 + Math.random() * 48;
-          particle.className = "sparkle";
-          particle.style.left = `${x}px`;
-          particle.style.top = `${y}px`;
-          particle.style.setProperty("--dx", `${Math.cos(angle) * distance}px`);
-          particle.style.setProperty("--dy", `${Math.sin(angle) * distance}px`);
-          particle.style.setProperty("--sparkle-color", colors[i % colors.length]);
-          particle.style.animationDelay = `${Math.random() * 220}ms`;
-          document.body.appendChild(particle);
-          particle.addEventListener("animationend", () => particle.remove(), { once: true });
-        }
-      }
-
-      // ---- Slider interaction: pointer, touch, keyboard and tap fallback. ----
-      const openControl = $("#open-control");
-      const track = $("#slider-track");
-      const thumb = $("#slider-thumb");
-      const fill = $("#slider-fill");
-      const label = $("#slider-label");
-      const tapOpen = $("#tap-open");
-      const reveal = $("#reveal");
-      const returnButton = $("#return-button");
-      const status = $("#status");
-      let dragStartX = 0;
-      let dragStartOffset = 0;
-      let offset = 0;
-      let dragging = false;
-      let opened = false;
-      let previousFocus = null;
-
-      function maxOffset() {
-        return Math.max(0, track.clientWidth - thumb.offsetWidth - 12);
-      }
-
-      function setSlider(nextOffset) {
-        const max = maxOffset();
-        offset = Math.max(0, Math.min(nextOffset, max));
-        const progress = max ? offset / max : 0;
-        thumb.style.transform = `translateX(${offset}px)`;
-        fill.style.width = `${Math.min(track.clientWidth - 10, offset + 48)}px`;
-        label.style.opacity = String(Math.max(0, 1 - progress * 1.45));
-        thumb.setAttribute("aria-valuenow", String(Math.round(progress * 100)));
-        thumb.setAttribute("aria-valuetext", `${Math.round(progress * 100)} percent`);
-      }
-
-      function resetSlider() {
-        thumb.style.transition = "transform .28s ease";
-        fill.style.transition = "width .28s ease";
-        setSlider(0);
-        window.setTimeout(() => {
-          thumb.style.transition = "";
-          fill.style.transition = "";
-        }, 300);
-      }
-
-      function openCard() {
-        if (opened) return;
-        opened = true;
-        cardRevealed = true;
-        cancelAnimationFrame(frameId);
-        previousFocus = document.activeElement;
-        openControl.classList.add("is-hidden");
-        reveal.hidden = false;
-        $("#scene").inert = true;
-        reveal.setAttribute("aria-hidden", "false");
-        requestAnimationFrame(() => reveal.classList.add("is-visible"));
-        status.textContent = "Your Christmas message is open.";
-        burst(window.innerWidth / 2, window.innerHeight * .53, 14);
-        window.setTimeout(() => returnButton.focus(), 250);
-      }
-
-      function closeCard() {
-        if (!opened) return;
-        opened = false;
-        cardRevealed = false;
-        reveal.classList.remove("is-visible");
-        reveal.setAttribute("aria-hidden", "true");
-        $("#scene").inert = false;
-        window.setTimeout(() => { reveal.hidden = true; }, 340);
-        openControl.classList.remove("is-hidden");
-        resetSlider();
-        startSnow();
-        status.textContent = "Returned to the Christmas card cover.";
-        if (previousFocus && typeof previousFocus.focus === "function") previousFocus.focus();
-        else thumb.focus();
-      }
-
-      track.addEventListener("click", (event) => {
-        if (opened) return;
-        // A tap/click anywhere on the slider is an intentional open action.
-        if (event.detail !== 0 || event.target === track || event.target === fill || event.target === label) openCard();
-      });
-
-      thumb.addEventListener("pointerdown", (event) => {
-        if (opened || event.button !== 0) return;
-        dragging = true;
-        dragStartX = event.clientX;
-        dragStartOffset = offset;
-        thumb.setPointerCapture(event.pointerId);
+      $("#read-message").addEventListener("click", (event) => {
         event.preventDefault();
+        $("#reveal").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
       });
 
-      thumb.addEventListener("pointermove", (event) => {
-        if (!dragging) return;
-        setSlider(dragStartOffset + (event.clientX - dragStartX));
-      });
-
-      function finishDrag() {
-        if (!dragging) return;
-        dragging = false;
-        // Releasing the thumb opens even when the user simply tapped without sliding.
-        openCard();
-      }
-      thumb.addEventListener("pointerup", finishDrag);
-      thumb.addEventListener("pointercancel", finishDrag);
-      thumb.addEventListener("lostpointercapture", finishDrag);
-
-      thumb.addEventListener("keydown", (event) => {
-        const step = Math.max(12, maxOffset() * .1);
-        if (["ArrowRight", "ArrowUp"].includes(event.key)) {
-          event.preventDefault(); setSlider(offset + step);
-        } else if (["ArrowLeft", "ArrowDown"].includes(event.key)) {
-          event.preventDefault(); setSlider(offset - step);
-        } else if (event.key === "Home") {
-          event.preventDefault(); resetSlider();
-        } else if (event.key === "End") {
-          event.preventDefault(); setSlider(maxOffset()); openCard();
-        } else if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault(); openCard();
-        }
-        if (offset / Math.max(1, maxOffset()) >= .78) openCard();
-      });
-
-      tapOpen.addEventListener("click", openCard);
-      returnButton.addEventListener("click", closeCard);
-      document.addEventListener("keydown", (event) => {
-        if (!opened) return;
-        if (event.key === "Escape") {
-          if (!shareModal.hidden) closeShareModal();
-          else closeCard();
-          return;
-        }
-        // Keep keyboard focus inside the active dialog while the card is open.
-        if (event.key === "Tab") {
-          const focusable = Array.from(reveal.querySelectorAll("button:not([disabled]), input:not([disabled])"))
-            .filter((el) => !el.closest("[hidden]") && el.offsetParent !== null);
-          const first = focusable[0];
-          const last = focusable[focusable.length - 1];
-          if (event.shiftKey && document.activeElement === first) {
-            event.preventDefault();
-            last.focus();
-          } else if (!event.shiftKey && document.activeElement === last) {
-            event.preventDefault();
-            first.focus();
-          }
-        }
-      });
-
-      // ---- Build and share a sender-personalized link. ----
-      const shareForm = $("#share-form");
       const shareInput = $("#share-name");
       const shareFeedback = $("#share-feedback");
       const shareOptions = $("#share-options");
       const copyLinkButton = $("#copy-link");
-      const shareFab = $("#share-fab");
-      const shareModal = $("#share-modal");
-      const shareClose = $("#share-close");
-      let previousShareFocus = null;
-
-      function openShareModal() {
-        previousShareFocus = document.activeElement;
-        shareModal.hidden = false;
-        shareModal.setAttribute("aria-hidden", "false");
-        requestAnimationFrame(() => shareModal.classList.add("is-visible"));
-        window.setTimeout(() => shareInput.focus(), 80);
-      }
-
-      function closeShareModal() {
-        if (shareModal.hidden) return;
-        shareModal.classList.remove("is-visible");
-        shareModal.setAttribute("aria-hidden", "true");
-        window.setTimeout(() => { shareModal.hidden = true; }, 230);
-        if (previousShareFocus && typeof previousShareFocus.focus === "function") previousShareFocus.focus();
-      }
-
-      shareFab.addEventListener("click", openShareModal);
-      shareClose.addEventListener("click", closeShareModal);
-      shareModal.addEventListener("click", (event) => {
-        if (event.target === shareModal) closeShareModal();
-      });
+      const senderPreview = $("#sender-preview");
       let personalizedShareUrl = "";
       let personalizedShareTitle = "";
       let personalizedShareText = "";
 
-      function setMeta(selector, value) {
-        const meta = document.querySelector(selector);
-        if (meta) meta.setAttribute("content", value);
-      }
-
       function makeShareUrl(name) {
-        const shareUrl = new URL(window.location.href);
-        // Each person becomes the next sender; don't carry forward the previous recipient or sender.
-        shareUrl.search = "";
-        shareUrl.hash = "";
-        shareUrl.searchParams.set("from", name);
-        return shareUrl.toString();
+        const url = new URL(window.location.href);
+        url.search = "";
+        url.hash = "";
+        url.searchParams.set("from", name);
+        return url.toString();
       }
-
       async function copyToClipboard(text) {
         if (navigator.clipboard?.writeText && window.isSecureContext) {
-          await navigator.clipboard.writeText(text);
-          return true;
+          await navigator.clipboard.writeText(text); return true;
         }
         const field = document.createElement("textarea");
-        field.value = text;
-        field.setAttribute("readonly", "");
-        field.style.position = "fixed";
-        field.style.opacity = "0";
-        field.style.pointerEvents = "none";
-        document.body.appendChild(field);
-        field.select();
+        field.value = text; field.setAttribute("readonly", "");
+        field.style.position = "fixed"; field.style.opacity = "0"; field.style.pointerEvents = "none";
+        document.body.appendChild(field); field.select();
         let copied = false;
         try { copied = document.execCommand("copy"); } catch (error) { copied = false; }
-        field.remove();
-        return copied;
+        field.remove(); return copied;
       }
-
-      function updatePersonalizedPreview(name) {
-        const title = `${name} wishes you a Merry Christmas`;
-        const description = `${name} has sent you a Christmas wish. Open this beautiful interactive card and pass the joy along.`;
-        document.title = title;
-        setMeta('meta[name="description"]', description);
-        setMeta('meta[property="og:title"]', title);
-        setMeta('meta[property="og:description"]', description);
-        setMeta('meta[name="twitter:title"]', title);
-        setMeta('meta[name="twitter:description"]', description);
-        // Note: social crawlers usually read the original HTML, not JavaScript-updated tags.
-        // The sender is guaranteed in the URL and in the greeting once the page opens.
-      }
-
-      shareForm.addEventListener("submit", async (event) => {
-        event.preventDefault();
+      function updateShareDetails() {
         const name = cleanName(shareInput.value);
-        if (!name) {
-          shareFeedback.textContent = "Enter your name so the next person knows who sent the wish.";
-          shareInput.focus();
-          return;
-        }
+        const valid = name.length > 0;
+        senderPreview.textContent = valid ? `With love, ${name}` : "With love, your name";
+        if (valid) $("#letter-signoff").textContent = `With love, ${name}`;
+        else if (!senderName) $("#letter-signoff").textContent = "Christmas cheer";
 
-        shareInput.value = name;
-        if (window.location.protocol === "file:") {
-          shareFeedback.textContent = "Publish this page on an HTTPS website first. A local file address cannot be opened by people you share it with.";
-          return;
-        }
-
-        personalizedShareUrl = makeShareUrl(name);
-        personalizedShareTitle = `${name} wishes you a Merry Christmas`;
-        personalizedShareText = `${name} wishes you a Merry Christmas. Open this little Christmas card and share the love:`;
-        updatePersonalizedPreview(name);
-        shareOptions.hidden = false;
-
-        shareFeedback.textContent = "Your personal Christmas link is ready. Choose where to send it.";
-        shareOptions.hidden = false;
-      });
+        const canShare = valid && window.location.protocol !== "file:";
+        personalizedShareUrl = canShare ? makeShareUrl(name) : "";
+        personalizedShareTitle = canShare ? `${name} wishes you a Merry Christmas` : "";
+        personalizedShareText = canShare ? `${name} wishes you a Merry Christmas. Open this little Christmas card and share the love:` : "";
+        shareFeedback.textContent = canShare
+          ? "Your personal link is ready. Choose where to share your wish."
+          : (valid ? "Publish this page on an HTTPS website to share a working link." : "Enter your name to prepare your personal Christmas link.");
+        shareOptions.querySelectorAll("[data-share]").forEach((button) => { button.disabled = !canShare; });
+        copyLinkButton.disabled = !canShare;
+      }
+      shareInput.addEventListener("input", updateShareDetails, { passive: true });
+      updateShareDetails();
 
       async function shareWithDeviceSheet() {
         if (!personalizedShareUrl) return;
         if (navigator.share) {
           try {
-            await navigator.share({
-              title: personalizedShareTitle,
-              text: personalizedShareText,
-              url: personalizedShareUrl
-            });
+            await navigator.share({ title: personalizedShareTitle, text: personalizedShareText, url: personalizedShareUrl });
             shareFeedback.textContent = "Your Christmas wish has been shared.";
           } catch (error) {
-            if (error?.name !== "AbortError") {
-              shareFeedback.textContent = "Sharing was unavailable. Copy your link or choose another app.";
-            }
+            if (error?.name !== "AbortError") shareFeedback.textContent = "Sharing was unavailable. Copy your link or choose another app.";
           }
         } else {
           const copied = await copyToClipboard(personalizedShareUrl);
-          shareFeedback.textContent = copied
-            ? "Link copied. Paste it into Instagram or another app."
-            : `Copy this link: ${personalizedShareUrl}`;
+          shareFeedback.textContent = copied ? "Link copied. Paste it into Instagram or another app." : `Copy this link: ${personalizedShareUrl}`;
         }
       }
-
       function openShareWindow(url) {
         const popup = window.open(url, "_blank");
-        if (!popup) {
-          shareFeedback.textContent = "Your browser blocked the share window. Allow pop-ups or copy the link instead.";
-          return false;
-        }
+        if (!popup) { shareFeedback.textContent = "Your browser blocked the share window. Allow pop-ups or copy the link instead."; return; }
         popup.opener = null;
         shareFeedback.textContent = "Your share window is ready.";
-        return true;
       }
-
       shareOptions.addEventListener("click", async (event) => {
         const button = event.target.closest("[data-share]");
         if (!button || !personalizedShareUrl) return;
         const network = button.dataset.share;
         const url = encodeURIComponent(personalizedShareUrl);
         const text = encodeURIComponent(personalizedShareText);
-        const title = encodeURIComponent(personalizedShareTitle);
-
         switch (network) {
-          case "whatsapp":
-            openShareWindow(`https://wa.me/?text=${text}%20${url}`);
-            break;
-          case "facebook":
-            openShareWindow(`https://www.facebook.com/sharer/sharer.php?u=${url}`);
-            break;
-          case "x":
-            openShareWindow(`https://twitter.com/intent/tweet?text=${text}&url=${url}`);
-            break;
-          case "telegram":
-            openShareWindow(`https://t.me/share/url?url=${url}&text=${text}`);
-            break;
+          case "whatsapp": openShareWindow(`https://wa.me/?text=${text}%20${url}`); break;
+          case "facebook": openShareWindow(`https://www.facebook.com/sharer/sharer.php?u=${url}`); break;
+          case "x": openShareWindow(`https://twitter.com/intent/tweet?text=${text}&url=${url}`); break;
+          case "telegram": openShareWindow(`https://t.me/share/url?url=${url}&text=${text}`); break;
           case "instagram":
-          case "native":
-            await shareWithDeviceSheet();
-            break;
+          case "native": await shareWithDeviceSheet(); break;
         }
       });
-
       copyLinkButton.addEventListener("click", async () => {
         if (!personalizedShareUrl) return;
         try {
           const copied = await copyToClipboard(personalizedShareUrl);
-          shareFeedback.textContent = copied
-            ? "Personalized link copied. Send it to anyone you love."
-            : `Copy this link: ${personalizedShareUrl}`;
+          shareFeedback.textContent = copied ? "Personalized link copied. Send it to anyone you love." : `Copy this link: ${personalizedShareUrl}`;
         } catch (error) {
           shareFeedback.textContent = `Copy this link: ${personalizedShareUrl}`;
         }
       });
-
-      // If opened from a sender's link, show their name on the greeting line above the headline.
-      if (senderName) {
-        $("#eyebrow").textContent = `${senderName} wishes you a`;
-      }
-
-      // Prevent stale animation state if the viewport changes mid-drag.
-      window.addEventListener("resize", () => {
-        if (!opened && !dragging) setSlider(0);
-      }, { passive: true });
     })();
   </script>
 </body>
