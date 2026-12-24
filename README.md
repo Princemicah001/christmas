@@ -17,3 +17,4 @@ The build script checks for these files and copies them into `dist/`.
 - Build command: `node scripts/build.js`
 - Output directory: `dist`
 - Production branch: `main`
+# christmas
